@@ -14,13 +14,13 @@ public static class TitleSelector
     public static string GetTitle(IKitsuAttributesWithTitles attributes)
         => GetFirstTitleByPreference(attributes, Plugin.Instance.Configuration.TitlePreference);
 
-    public static ICollection<string?> GetTitles(IKitsuAttributesWithTitles attributes)
+    public static ICollection<string> GetTitles(IKitsuAttributesWithTitles attributes)
         => GetTitlesOrderedByPreference(attributes, Plugin.Instance.Configuration.TitlePreference);
 
     static string GetFirstTitleByPreference(IKitsuAttributesWithTitles attribute, TitlePreferenceType preference) =>
         GetTitlesOrderedByPreference(attribute, preference).FirstOrDefault(x => !string.IsNullOrEmpty(x)) ?? string.Empty;
 
-    static ICollection<string?> GetTitlesOrderedByPreference(IKitsuAttributesWithTitles attribute, TitlePreferenceType preference) =>
+    static ICollection<string> GetTitlesOrderedByPreference(IKitsuAttributesWithTitles attribute, TitlePreferenceType preference) =>
         preference switch
         {
             TitlePreferenceType.English => [attribute.Titles.En, attribute.Titles.EnUs, attribute.CanonicalTitle, attribute.Titles.EnJp, attribute.Titles.JaJp],
